@@ -4,6 +4,9 @@
   "private": true,
   "description": "Micro TypeScript fixture: Vitest 1.x, npm, WITHOUT @vitest/coverage-v8 (TDL-49)",
   "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
