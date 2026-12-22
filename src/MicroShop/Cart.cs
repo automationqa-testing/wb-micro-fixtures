@@ -26,6 +26,8 @@ public sealed class Cart
 
     public bool Remove(string item) => _lines.Remove(item);
 
+    public void Clear() => _lines.Clear();
+
     public decimal Subtotal()
     {
         decimal total = 0m;
