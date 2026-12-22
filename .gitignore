@@ -1,0 +1,5 @@
+build/
+.wb_build/
+Testing/
+*.o
+*.a
