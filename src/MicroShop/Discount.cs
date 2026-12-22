@@ -17,3 +17,10 @@ public sealed class Discount
 
     public decimal ApplyTo(decimal amount) => Math.Round(amount * (100m - Percent) / 100m, 2);
 }
+
+public static class DiscountLimits
+{
+    public const decimal MaxPercent = 50m;
+
+    public static Discount Capped(decimal percent) => new(Math.Min(percent, MaxPercent));
+}
