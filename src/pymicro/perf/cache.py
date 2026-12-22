@@ -29,7 +29,7 @@ class LruCache:
         return key in self._data
 
     def get(self, key, default=None):
-        """Look up a key."""
+        """Return the cached value and mark it as recently used."""
         if key in self._data:
             self._data.move_to_end(key)
             self._hits += 1
@@ -38,7 +38,7 @@ class LruCache:
         return default
 
     def put(self, key, value):
-        """Store a value."""
+        """Store a value; drop the oldest entry when the cache is full."""
         if key in self._data:
             self._data.move_to_end(key)
         self._data[key] = value
@@ -46,17 +46,17 @@ class LruCache:
             self._data.popitem(last=False)
 
     def pop(self, key, default=None):
-        """Remove a key."""
+        """Remove a key and return its value."""
         return self._data.pop(key, default)
 
     def clear(self):
-        """Empty the cache."""
+        """Remove every entry and reset the counters."""
         self._data.clear()
         self._hits = 0
         self._misses = 0
 
     def keys(self):
-        """All keys."""
+        """Keys from least to most recently used."""
         return list(self._data.keys())
 
     def hit_ratio(self):
