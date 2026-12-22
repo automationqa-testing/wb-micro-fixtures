@@ -1,0 +1,15 @@
+{
+  "name": "wb-js-mocha--pnpm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro JavaScript fixture: Mocha 10, CommonJS, pnpm 12, pnpm-lock.yaml (two YAML documents)",
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "mocha test/*.spec.js"
+  },
+  "devDependencies": {
+    "mocha": "10.8.2"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
