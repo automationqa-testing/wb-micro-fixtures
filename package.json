@@ -4,6 +4,9 @@
   "private": true,
   "description": "Micro TypeScript fixture: Mocha 10 with ts-node, npm, package-lock.json",
   "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "mocha --require ts-node/register test/*.spec.ts"
