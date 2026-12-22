@@ -1,0 +1,28 @@
+// PLANTED for TDL-209 / TDL-347: report-a.ts and report-b.ts hold the same 18-line block (one .ts clone pair).
+
+export interface Entry {
+  name: string;
+  amount: number;
+}
+
+export function buildReportA(entries: Entry[]): string[] {
+  const rows: string[] = [];
+  let total = 0;
+  for (const entry of entries) {
+    if (entry.amount <= 0) {
+      rows.push(`skipped ${entry.name}`);
+      continue;
+    }
+    const rounded = Math.round(entry.amount * 100) / 100;
+    total += rounded;
+    const label = entry.name.trim().toUpperCase();
+    const padded = label.padEnd(20, ".");
+    rows.push(`${padded} ${rounded.toFixed(2)}`);
+  }
+  rows.push("-".repeat(28));
+  rows.push(`TOTAL ${total.toFixed(2)}`);
+  if (total > 1000) {
+    rows.push("review: total above 1000");
+  }
+  return rows;
+}
