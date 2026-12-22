@@ -1,5 +1,5 @@
 # wb-py-micro, branch `py-micro--iac-compose-only`
-
+#pr
 py-micro plus one Docker Compose file, `docker-compose.yml`, for TDL-74 Check 2.
 checkov 3.2.334 finds no resource in this repository (it is skipped as "no IaC files"). kics supports Docker Compose, so kics should complete. Never started by anyone.
 
