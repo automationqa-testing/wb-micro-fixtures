@@ -17,6 +17,6 @@ public static class PriceCalculator
             amount = discount.ApplyTo(amount);
         }
 
-        return Math.Round(amount * (100m + taxRatePercent) / 100m, 2);
+        return Math.Round(amount * (100m + taxRatePercent) / 100m, 2, MidpointRounding.AwayFromZero);
     }
 }
