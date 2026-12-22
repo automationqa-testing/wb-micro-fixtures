@@ -1,0 +1,9 @@
+# TDL-74 Check 2 fixture: the only infrastructure file in this repository.
+# kics scans Docker Compose files; checkov has no Docker Compose framework, so checkov
+# should find nothing to scan (skipped) while kics completes. Never started by anyone.
+services:
+  app:
+    image: python:3.12-slim
+    command: ["python", "-c", "print('wb-py-micro')"]
+    ports:
+      - "8080:8080"
