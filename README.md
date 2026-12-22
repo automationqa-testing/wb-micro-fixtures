@@ -88,3 +88,4 @@ git log --oneline --graph
 ```
 
 Expected `git log --graph`: 8 commits, 2 merge commits, first-parent chain of 5 commits. Push the branch with its history (`git push origin cs-micro--merge-history`). Do not squash or rebase. Make the commits on the day you push: the platform fetches only the history of the 120 days before the newest commit.
+History note: merges only
