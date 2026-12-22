@@ -1,0 +1,15 @@
+{
+  "name": "wb-js-mocha-install-fails",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro JavaScript fixture: js-mocha whose package install fails on purpose (TDL-178)",
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "mocha test/*.spec.js"
+  },
+  "devDependencies": {
+    "mocha": "10.8.2",
+    "ms": "0.0.0-wb-marker-tdl178"
+  }
+}
