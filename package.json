@@ -4,6 +4,9 @@
   "private": true,
   "description": "Micro JavaScript fixture: Mocha 10, CommonJS, pnpm 12, pnpm-lock.yaml (two YAML documents)",
   "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
   "main": "src/index.js",
   "scripts": {
     "test": "mocha test/*.spec.js"
