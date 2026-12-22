@@ -6,7 +6,7 @@ Branch `ts-vitest1-npm--tsconfig-references` of `automationqa-testing/wb-micro-f
 
 ## What is in it
 
-- `tsconfig.json`: `{"files": [], "references": [{"path": "./tsconfig.lib.json"}]}`. On its own it compiles nothing.
+- `tsconfig.json`: `{"compilerOptions": {"target": "ES2022"}, "files": [], "references": [{"path": "./tsconfig.lib.json"}]}`. On its own it compiles nothing. The `target` is there only so the platform can detect the language version from the root tsconfig; it does not change what is compiled.
 - `tsconfig.lib.json` (extends `tsconfig.base.json`, `composite: true`): includes `src`, `test`, `vitest.config.ts`.
 - `src/report.ts` (planted): a type error (`const reportVersion: number = "1.0"`, TS2322), an unused export (`unusedHelper`), the same string 3 times (`sonarjs/no-duplicate-string`) and `new RegExp(kind)` (`security/detect-non-literal-regexp`).
 
