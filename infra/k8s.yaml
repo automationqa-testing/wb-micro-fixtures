@@ -1,0 +1,36 @@
+# TDL-74 Check 2: Kubernetes manifest only (no Terraform). kics scans this file;
+# checkov should skip as "no IaC files" for its supported frameworks on this branch.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wb-py-micro
+  labels:
+    app: wb-py-micro
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wb-py-micro
+  template:
+    metadata:
+      labels:
+        app: wb-py-micro
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wb-py-micro
+spec:
+  selector:
+    app: wb-py-micro
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

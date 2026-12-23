@@ -1,7 +1,13 @@
 # wb-py-micro, branch `py-micro--iac-compose-only`
-#pr
-py-micro plus one Docker Compose file, `docker-compose.yml`, for TDL-74 Check 2.
-checkov 3.2.334 finds no resource in this repository (it is skipped as "no IaC files"). kics supports Docker Compose, so kics should complete. Never started by anyone.
+
+py-micro plus IaC files for **TDL-74 Check 2** (checkov **skipped**, kics **completed**).
+
+| File | Role |
+|------|------|
+| `docker-compose.yml` | kics scans Docker Compose; checkov has no Compose framework → skipped as no IaC for checkov |
+| `infra/k8s.yaml` | Ensures the **IaC tool lane is planned** on dev (compose-only at root did not dispatch checkov/kics). kics scans this manifest; **no `.tf` files** so checkov still skips. |
+
+Expected tasks: **checkov** = skipped (no Terraform / no checkov-target files), **kics** = completed.
 
 ## Run the tests locally
 

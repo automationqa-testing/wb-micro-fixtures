@@ -1,4 +1,4 @@
-# TDL-74 Check 2 fixture: the only infrastructure file in this repository.
+# TDL-74 Check 2: Docker Compose (kics). Pair with infra/k8s.yaml; no Terraform in this repo.
 # kics scans Docker Compose files; checkov has no Docker Compose framework, so checkov
 # should find nothing to scan (skipped) while kics completes. Never started by anyone.
 services:
