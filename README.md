@@ -1,20 +1,21 @@
-# cs-micro
+# cs-micro--net10
 
-Branch `cs-micro` of `automationqa-testing/wb-micro-fixtures`.
+Branch `cs-micro--net10` of `automationqa-testing/wb-micro-fixtures`.
 
 ## What it is for
 
-.NET 8 base fixture: `MicroShop.sln` in the root with one class library (`src/MicroShop`: Cart, Discount, PriceCalculator) and one xUnit test project (`tests/MicroShop.Tests`). No central package management, no lock files, no Directory.Build files, no secrets.
+.NET 10 copy of `cs-micro` for TDL-307: `dotnet-sca` declares a parser maximum of 8, so on this branch it must be left out with the "above the declared parser maximum" message. `cs-micro` (.NET 8) is the control where `dotnet-sca` must still run.
 
-## Tickets
+Same code as `cs-micro` (commit `122063a3ff`). Changes only:
 
-TDL-195 (any C# repository), TDL-298 (the normal repository), TDL-147 (linear-history check), TDL-299 (the baseline scan).
+- `global.json`: sdk `10.0.100`, rollForward `latestFeature`
+- `<TargetFramework>net10.0</TargetFramework>` in both csproj files
+- Test packages bumped: Microsoft.NET.Test.Sdk 17.14.1, xunit.runner.visualstudio 3.1.4, coverlet.collector 6.0.4
 
-## Run the tests locally (needs the .NET 8 SDK)
+## Run the tests locally (needs the .NET 10 SDK)
 
 ```
 dotnet test MicroShop.sln
 ```
 
-Expected: 7 tests pass (6 test methods, one with 2 cases) in a few seconds.
-**Not built here:** this fixture was written on a machine without .NET. The C# files were parse-checked with semgrep 1.95.0 only; `dotnet build` and `dotnet test` were not run. Run them once before you push.
+Expected: 7 tests pass. Verified with SDK 10.0.405 before push.
