@@ -28,6 +28,7 @@ Secret-scanner fixtures contain FAKE, documented test keys only.
 | js-mocha | 18ed067c99 | 1 |
 | py-micro--committed-baseline | 5086918f24 | 1 |
 | py-micro--fake-secrets | bb3cafa0f6 | 3 |
+| py-micro--hanging-test | 8c4ba2efdd | 3 |
 | py-micro--history | d77fa177d7 | 4 |
 | py-micro--iac-compose-only | f806f7cd11 | 1 |
 | py-micro--iac-terraform | 09b8509014 | 1 |
