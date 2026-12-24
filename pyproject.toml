@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "wb-py-micro"
 version = "0.1.0"
 description = "Tiny Python fixture for whitebox scanner retests"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = []
 
 [project.optional-dependencies]
