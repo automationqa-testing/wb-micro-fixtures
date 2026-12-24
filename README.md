@@ -14,9 +14,11 @@ Secret-scanner fixtures contain FAKE, documented test keys only.
 | cs-micro--merge-history | c1c9e0a4b4 | 8 |
 | cs-micro--planted-loops | 3b658e1d66 | 1 |
 | cs-micro--scs-only-finding | 1ce6022f1a | 1 |
+| cs-micro--slnx | 99c0d4477d | 1 |
 | cs-micro | 122063a3ff | 1 |
 | java-maven-micro--no-tests | a16c8d11a5 | 2 |
 | java-maven-micro--one-commit | 8ef2f1759e | 1 |
+| java-maven-micro--own-jacoco | 9543e4772c | 2 |
 | java-maven-micro | 06fe472908 | 2 |
 | js-mocha--install-fails | 1f1df4bd8e | 1 |
 | js-mocha--many-files | 2498f95166 | 1 |
