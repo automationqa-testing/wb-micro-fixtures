@@ -4,6 +4,7 @@
   "private": true,
   "description": "Micro TypeScript fixture: Vitest 1.x, npm, package-lock.json",
   "license": "MIT",
+  "packageManager": "npm@10.9.2",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",

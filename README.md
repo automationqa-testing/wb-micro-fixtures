@@ -2,7 +2,9 @@
 
 Branch `ts-vitest1-npm--no-lockfile` of `automationqa-testing/wb-micro-fixtures`, cut from `ts-vitest1-npm` (commit `483eed7520`).
 
-**One trait:** `package-lock.json` is removed. Nothing else changes (`package.json` still lists TypeScript 5.7.3).
+**One trait:** `package-lock.json` is removed (`package.json` still lists TypeScript 5.7.3).
+
+`package.json` also has `"packageManager": "npm@10.9.2"`. Without it the scan was blocked with "Project type must be detected before analysis can run" (24 Dec), because the project type came only from the lockfile. The field names the package manager but not the TypeScript version, so the compiler version stays unknown.
 
 ## Used by
 
