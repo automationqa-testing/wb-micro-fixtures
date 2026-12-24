@@ -1,22 +1,34 @@
-#pr
-# wb-py-micro (branch `py-micro`)
+# py-micro--hanging-test
 
-Tiny Python 3.12 fixture for whitebox scanner retests. A scan of a repository this size takes minutes, not hours.
+Trait branch of `py-micro`: the same project with one additional pytest that sleeps for 24 hours and never finishes.
 
-- Package `src/pymicro`: `mathops.py`, `textops.py`, `inventory.py` (no third-party runtime dependency).
-- Tests: `tests/`, 8 pytest tests.
-- `requirements.txt` pins pytest only, so pip-audit and pip-outdated have one input.
-- `.python-version` is 3.12.
-- The platform lints only `src/` (it leaves `tests/` out). There, pylint with the platform rule file reports 0 messages: a clean report. (Run on `src` and `tests` together, it reports 8 missing docstrings in `tests/`; the platform does not do that.)
+## Used by
 
-Used by: TDL-324 (pylint task status). Base of every `py-micro--*` trait branch.
+- TDL-196: whitebox pipeline must hit the test-run deadline when a test never returns.
 
-## Run the tests locally
+## Planted item
+
+`tests/test_hang.py`: `test_this_test_never_returns()` calls `time.sleep(86400)` so any full `pytest` run blocks until the worker deadline.
+
+## Run locally
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 pip install pytest==8.4.2
-pytest -q          # expected: 8 passed, in about 1 second
+pytest -q          # does not return (blocked on test_this_test_never_returns)
+pytest -q --deselect tests/test_hang.py::test_this_test_never_returns
 ```
+
+With the deselect, expected output:
+
+```
+........                                                                 [100%]
+8 passed, 1 deselected in 0.05s
+```
+
 Use the `pytest` command (not `python -m pytest`).
+
+## Not included on purpose
+
+No changes to `src/`, no changes to the existing eight tests, no extra dependencies beyond pytest on the base fixture.
