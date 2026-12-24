@@ -1,33 +1,19 @@
-# ts-vitest1-npm
+# ts-vitest1-npm--no-lockfile
 
-Branch `ts-vitest1-npm` of `automationqa-testing/wb-micro-fixtures`.
+Branch `ts-vitest1-npm--no-lockfile` of `automationqa-testing/wb-micro-fixtures`, cut from `ts-vitest1-npm` (commit `483eed7520`).
 
-TypeScript micro fixture: Vitest 1.6.1, npm, package-lock.json. Base of every `ts-vitest1-npm--*` trait branch.
-
-## What is in it
-
-- `src/price.ts`, `src/cart.ts`, `src/text.ts`, `src/index.ts`: three small modules and an index.
-- `test/*.test.ts`: 7 Vitest tests. `vitest.config.ts` at the root.
-- `@vitest/coverage-v8` 1.6.1 is declared, so vitest-coverage uses the repository's own provider.
-- Vitest is 1.x on purpose: stryker-ts then takes its Stryker 8.7.1 path (TDL-76, TDL-348).
-- No Mocha and no Jest are declared: nyc-mocha (TypeScript) must be not applicable (`test_runner_unsupported`, TDL-133).
-- No ESLint config of its own (the platform uses its own rule set).
+**One trait:** `package-lock.json` is removed. Nothing else changes (`package.json` still lists TypeScript 5.7.3).
 
 ## Used by
 
-TDL-133 (vitest-only case), TDL-341 (ts-condition-probe, ts-path-coverage), TDL-347 (jscpd-ts), TDL-348 (stryker-ts on Vitest 1.x).
+TDL-352 (TypeScript parser ranges). The planner reads the TypeScript compiler version only from a lockfile, so here it is unknown.
 
-## Run the tests locally
+## Expected on dev
 
-```sh
-npm ci            # installs from package-lock.json
-npm test          # 7 passed, about 1 second
-```
-Type check: `npx tsc -p tsconfig.json` (no output, exit 0).
+- Compiler version unknown, so compatibility is UNVERIFIED.
+- tsc, ts-eslint-security, ts-eslint-sonarjs, dependency-cruiser-ts: run as before.
+- No `PARSER_COMPATIBILITY_MISMATCH` shown.
 
-## Checks done when it was built
+## Checked locally before push
 
-- Measured locally (22 Dec 2026, Node 22): `npm ci` then `npm test`: 7 passed in about 1 s. `tsc` exit 0.
-- Measured locally: Stryker 8.7.1 (the image's Vitest 1 set, copied with `cp -a --no-preserve=mode,ownership`) on this fixture: exit 0, 55 mutants on `src/cart.ts`, `src/price.ts`, `src/text.ts`, 41 s.
-- Measured locally: jscpd 5.4.1 with the dev jscpd-ts options: 6 sources, 92 lines, 0 clones.
-- Read with the dev code: language detection gives TypeScript only (8 files).
+- `npm install` (no lockfile written): OK. `tsc --version`: 5.7.3. `tsc -p tsconfig.json`: OK. `vitest run`: 7 passed.
