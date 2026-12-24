@@ -12,6 +12,7 @@ Secret-scanner fixtures contain FAKE, documented test keys only.
 | cs-micro--build-breaks | 880b3345de | 1 |
 | cs-micro--lockfiles | c78f5107cb | 1 |
 | cs-micro--merge-history | c1c9e0a4b4 | 8 |
+| cs-micro--nested-global-json | fcf61c4c38 | 2 |
 | cs-micro--planted-loops | 3b658e1d66 | 1 |
 | cs-micro--scs-only-finding | 1ce6022f1a | 1 |
 | cs-micro--slnx | 99c0d4477d | 1 |
