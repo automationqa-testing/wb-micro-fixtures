@@ -25,4 +25,10 @@ class CalculatorTest {
     void divideByZeroIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
     }
+
+    @Test
+    void percentOfWhole() {
+        assertEquals(25, calc.percent(1, 4));
+        assertThrows(IllegalArgumentException.class, () -> calc.percent(1, 0));
+    }
 }

@@ -21,4 +21,12 @@ public class Calculator {
         }
         return a / b;
     }
+
+    /** Whole-number percent of part in whole, rounded down. */
+    public int percent(int part, int whole) {
+        if (whole <= 0) {
+            throw new IllegalArgumentException("whole must be positive");
+        }
+        return part * 100 / whole;
+    }
 }
