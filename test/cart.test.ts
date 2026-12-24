@@ -13,3 +13,4 @@ describe("cart", () => {
     expect(checkoutTotal(lines, 50, 0)).toBe(10);
   });
 });
+  
