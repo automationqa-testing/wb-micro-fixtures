@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.nyc_output/
+reports/
+.stryker-tmp/
+*.log
+.wb_npm_cache/
+.wb_npm_tmp/
