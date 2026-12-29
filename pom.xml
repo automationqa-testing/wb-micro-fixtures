@@ -34,11 +34,28 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
+        <configuration>
+          <!-- PLANTED for TDL-345: javac skips Unparsed.java, so the build and tests stay green.
+               checkstyle still reads every file under src/main/java and cannot parse it. -->
+          <excludes>
+            <exclude>com/example/micro/Unparsed.java</exclude>
+          </excludes>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.2.5</version>
+      </plugin>
+      <plugin>
+        <!-- PLANTED for TDL-345: checkstyle uses config/checkstyle/checkstyle.xml, which names a check
+             that does not exist, so checkstyle cannot start. Not bound to a phase: mvn test is not affected. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <configLocation>config/checkstyle/checkstyle.xml</configLocation>
+        </configuration>
       </plugin>
     </plugins>
   </build>

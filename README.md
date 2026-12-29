@@ -1,32 +1,51 @@
-# java-maven-micro
+# java-maven-micro--checkstyle-fails
 
-Small Java 17 / Maven fixture for Testable whitebox retests. A scan of it should take minutes, not hours.
+Trait branch of `java-maven-micro` in `automationqa-testing/wb-micro-fixtures`. Java 17, Maven, 9 tests.
 
 ## Used by
-- TDL-336 (Maven tools under umask 077): checkstyle, spotbugs, pitest, owasp-depcheck, maven-versions, jacoco, coverage_delta, def_use.
-- TDL-338 (late folders): cpd, pmd, java-perf-dependency, grype.
-- TDL-164 (regression check: coverage_delta completed with Java rows).
-- TDL-240 (Java: Change Impact Analysis measured on the first scan of the branch).
 
-## What is in it
-- `pom.xml`: single module, no parent POM. Java 17 (`maven.compiler.release`), commons-lang3 3.12.0 (one real dependency so
-  the dependency tools have something to read), JUnit Jupiter 5.10.2 (test), compiler plugin 3.13.0, surefire 3.2.5.
-- `src/main/java/com/example/micro/`: `Calculator` (add, subtract, multiply, divide, percent), `TextUtils`
-  (capitalizeWords, isPalindrome, uses commons-lang3), `Inventory` (add, remove, count, total).
-- `src/test/java/com/example/micro/`: `CalculatorTest` (4 tests), `TextUtilsTest` (2), `InventoryTest` (3). 9 tests.
+TDL-345 (backup tools): the main Java tool `checkstyle` must fail, so the platform starts its backup tool `pmd`.
 
-## Git history (the push script must recreate it: 2 commits on the branch)
-1. Commit 1 "Commit 1: base fixture": every file, but `Calculator.java` WITHOUT the `percent` method (and its javadoc line and
-   the blank line before it), and `CalculatorTest.java` WITHOUT the `percentOfWhole` test (and the blank line before it).
-2. Commit 2 "Commit 2: Calculator.percent() with a test": adds back exactly those two blocks (8 + 6 lines).
+## Planted items (two, so checkstyle fails however it is started)
 
-Why: on the first scan of a branch, Java coverage_delta diffs against the parent commit (`HEAD^`). With one commit there is
-no parent and the change rows are not measured. Commit 2 changes 3 statements, all covered by the new test.
+1. `config/checkstyle/checkstyle.xml` + `maven-checkstyle-plugin` 3.6.0 in `pom.xml` pointing to it.
+   The file names a check that does not exist (`Tdl345CheckThatDoesNotExist`), so checkstyle cannot load its
+   configuration and stops before it writes a report. The plugin is not bound to a phase, so `mvn test` is not affected.
+   The setting in `pom.xml` wins over a `-Dcheckstyle.config.location=...` given on the command line.
+2. `src/main/java/com/example/micro/Unparsed.java`: a file the Java parser cannot read (`void f( { }`).
+   `maven-compiler-plugin` excludes it, so javac does not compile it and the build stays green.
+   checkstyle still reads every file under `src/main/java`, so it stops with "Exception was thrown while processing".
+   This one also works if the platform replaces the repository's checkstyle configuration with its own.
+
+Expected for the backup: `pmd` completes and counts the one file it could not parse (`pmd.unparsed_file_count = 1`,
+as measured on `java-maven-micro--one-unparsed-file` for TDL-354).
 
 ## Run locally
-    mvn -B test                       # 9 tests, 0 failures; about 12-20 s with Maven start-up
-    mvn -B org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.12:report
-                                      # writes target/site/jacoco/jacoco.xml (LINE 41 covered / 1 missed)
+
+```
+mvn -B test                    # 9 tests, 0 failures (Unparsed.java is not compiled)
+mvn -B checkstyle:checkstyle   # BUILD FAILURE: "cannot initialize module Tdl345CheckThatDoesNotExist", empty report
+```
+
+Measured on 29 Dec 2026, Maven 3.9.9:
+
+| Command | JDK | checkstyle | Result |
+| --- | --- | --- | --- |
+| `mvn test` | 17 | - | exit 0, 9 tests, 0 failures |
+| `mvn checkstyle:checkstyle` | 17 | 9.3 (bundled) | exit 1, report 0 bytes |
+| `mvn checkstyle:checkstyle` | 21 | 14.4.0 | exit 1, report 0 bytes (also with `-Dcheckstyle.config.location=sun_checks.xml`) |
+| item 2 only, `mvn checkstyle:checkstyle` | 21 | 14.4.0 | exit 1, "Exception was thrown while processing ... Unparsed.java" |
+| item 2 only, checkstyle CLI `-c /sun_checks.xml` | 21 | 14.4.0 | exit 127, same exception |
+
+## What to check after a scan (TDL-345)
+
+1. `checkstyle` ends as **failed**.
+2. One `pmd` task has "fallback of" set to the checkstyle task id.
+3. No `Decimal`, `completion.fallback_evaluation_failed` or `FROZEN_RETRY_MISSING` in the run.
+
+Not measured: a scan on dev, and the task count (`java-maven-micro` plans about 26 tasks).
+Not checked: whether the platform's pom repairs (TDL-212) replace an existing checkstyle configuration; item 2 covers that case.
 
 ## Not included on purpose
-No Gradle, no multi-module build, no Apache parent POM, no planted clones, no secrets, no IaC files, no CI files.
+
+No change to the three real classes or the tests. Java level stays 17, so pmd, jacoco, pitest and spotbugs are still planned.
