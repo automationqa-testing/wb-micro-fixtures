@@ -1,0 +1,16 @@
+{
+  "name": "wb-two-units-integration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small unit of js-two-units: six small packages, no test runner",
+  "license": "MIT",
+  "main": "src/index.js",
+  "dependencies": {
+    "depd": "2.0.0",
+    "escape-html": "1.0.3",
+    "inherits": "2.0.4",
+    "ms": "2.1.3",
+    "once": "1.4.0",
+    "vary": "1.1.2"
+  }
+}
