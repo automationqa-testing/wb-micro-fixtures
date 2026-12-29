@@ -1,4 +1,5 @@
 {
+  "engines": { "node": "20.x" },
   "name": "wb-two-units-javascript",
   "version": "1.0.0",
   "private": true,
