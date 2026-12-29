@@ -4,6 +4,9 @@
   "private": true,
   "description": "Small unit of js-two-units: six small packages, no test runner",
   "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
   "main": "src/index.js",
   "dependencies": {
     "depd": "2.0.0",
