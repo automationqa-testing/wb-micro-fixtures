@@ -1,4 +1,4 @@
-#pr
+
 # wb-py-micro (branch `py-micro`)
 
 Tiny Python 3.12 fixture for whitebox scanner retests. A scan of a repository this size takes minutes, not hours.
