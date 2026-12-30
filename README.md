@@ -55,3 +55,5 @@ No Gradle, no multi-module build, no Apache parent POM, no other change from jav
 
 Changed from the prompt as first posted on TDL-119: the plugin version is 0.8.11, not 0.8.12. With 0.8.12 the fault did not
 show when the outside agent was also 0.8.12 (measured: 9 tests ran, BUILD SUCCESS).
+
+TDL-283 retest: no code change.
