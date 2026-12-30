@@ -1,29 +1,27 @@
-# ts-vitest1-pnpm
+# ts-vitest1-pnpm--install-scripts
 
-Branch `ts-vitest1-pnpm` of `automationqa-testing/wb-micro-fixtures`.
+Branch `ts-vitest1-pnpm--install-scripts` of `automationqa-testing/wb-micro-fixtures`.
 
-TypeScript micro fixture: the same code as `ts-vitest1-npm`, installed with pnpm 12.30.1. Its `pnpm-lock.yaml` holds TWO YAML documents (pnpm 11 and later write the package-manager document first).
+Same as `ts-vitest1-pnpm` (pnpm), plus install scripts in the repository and in a dependency. Made for TDL-439 (QA steps 1 and 2).
 
-## What is in it
+## What is added
 
-- `package.json` has `"packageManager": "pnpm@12.30.1"`; that is what makes pnpm write the two-document lockfile.
-- Same `src/`, `test/` (7 Vitest tests) and `vitest.config.ts` as `ts-vitest1-npm`. No `package-lock.json`.
+- `package.json` has `"postinstall": "node scripts/root-postinstall.js"`.
+- Dependency `wb-postinstall-dep` (tarball in `vendor/`) has its own `postinstall` script.
+- Each script writes a marker file into `src/` when it runs: `src/root-postinstall-marker.ts` and `src/dep-postinstall-marker.ts`. The markers are not committed.
 
-## Used by
+## How to read the result
 
-TDL-140 (cdxgen on a pnpm 11+ lockfile), TDL-342 (pnpm store permission).
+| Install scripts | Markers in `src/` | Files in the vitest-coverage `coverage-summary.json` |
+| --- | --- | --- |
+| Run (old behaviour) | 2 | 6 (the 4 source files and the 2 markers) |
+| Off (TDL-439 fix) | none | 4 |
 
-## Run the tests locally
+Coverage must still report (7 tests pass), and `tsc`, `ts-eslint-*`, `dependency-cruiser-ts` and `pnpm-audit` must still complete.
 
-```sh
-corepack enable            # or: npm i -g pnpm@12.30.1
-pnpm install --frozen-lockfile --ignore-scripts
-pnpm test                  # 7 passed, about 1 second
-```
-`--ignore-scripts` is what the platform uses; without it pnpm 12 exits 1 with ERR_PNPM_IGNORED_BUILDS (esbuild build script).
+## Checked locally (30 Dec 2026, Node 22)
 
-## Checks done when it was built
+- Install with scripts: both markers appear, coverage lists 6 files.
+- Install with scripts off (`--ignore-scripts`): no markers, coverage lists 4 files, 7 tests pass, `tsc` exit 0.
 
-- Measured locally: `grep -n '^---' pnpm-lock.yaml` gives lines 1 and 177 (two documents).
-- Measured locally: cdxgen 11.11.0 (`-t typescript .`) fails: `YAMLParseError: Source contains multiple documents`, no SBOM. cdxgen 12.9.3: SBOM with 156 components (vitest 1.6.1, typescript 5.7.3 among them).
-- Measured locally: the dev pnpm command (`--frozen-lockfile --ignore-scripts --store-dir=.wb_pnpm_store ...`) exit 0 in 3 s; the store folder is `.wb_pnpm_store/v11`, the path in the dev error of TDL-342.
+pnpm 10 and later block most dependency scripts by default, so `package.json` allows `wb-postinstall-dep` with `pnpm.onlyBuiltDependencies`.
