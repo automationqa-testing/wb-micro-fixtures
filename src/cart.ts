@@ -20,4 +20,4 @@ export function subtotal(lines: Line[]): Money {
 export function checkoutTotal(lines: Line[], discountPercent: number, taxRate: number): Money {
   const discounted = applyDiscount(subtotal(lines), discountPercent);
   return addTax(discounted, taxRate);
-}
+} 
