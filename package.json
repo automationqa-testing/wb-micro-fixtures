@@ -1,17 +1,21 @@
 {
-  "name": "wb-ts-vitest1-npm",
+  "name": "wb-ts-vitest1-npm-install-scripts",
   "version": "1.0.0",
   "private": true,
-  "description": "Micro TypeScript fixture: Vitest 1.x, npm, package-lock.json",
+  "description": "Micro TypeScript fixture: Vitest 1.x, npm, package-lock.json, install scripts in the repository and in a dependency",
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "postinstall": "node scripts/root-postinstall.js"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "1.6.1",
     "typescript": "5.7.3",
     "vitest": "1.6.1"
+  },
+  "dependencies": {
+    "wb-postinstall-dep": "file:vendor/wb-postinstall-dep-1.0.0.tgz"
   }
 }

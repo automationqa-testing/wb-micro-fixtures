@@ -1,33 +1,25 @@
-# ts-vitest1-npm
+# ts-vitest1-npm--install-scripts
 
-Branch `ts-vitest1-npm` of `automationqa-testing/wb-micro-fixtures`.
+Branch `ts-vitest1-npm--install-scripts` of `automationqa-testing/wb-micro-fixtures`.
 
-TypeScript micro fixture: Vitest 1.6.1, npm, package-lock.json. Base of every `ts-vitest1-npm--*` trait branch.
+Same as `ts-vitest1-npm` (npm), plus install scripts in the repository and in a dependency. Made for TDL-439 (QA steps 1 and 2).
 
-## What is in it
+## What is added
 
-- `src/price.ts`, `src/cart.ts`, `src/text.ts`, `src/index.ts`: three small modules and an index.
-- `test/*.test.ts`: 7 Vitest tests. `vitest.config.ts` at the root.
-- `@vitest/coverage-v8` 1.6.1 is declared, so vitest-coverage uses the repository's own provider.
-- Vitest is 1.x on purpose: stryker-ts then takes its Stryker 8.7.1 path (TDL-76, TDL-348).
-- No Mocha and no Jest are declared: nyc-mocha (TypeScript) must be not applicable (`test_runner_unsupported`, TDL-133).
-- No ESLint config of its own (the platform uses its own rule set).
+- `package.json` has `"postinstall": "node scripts/root-postinstall.js"`.
+- Dependency `wb-postinstall-dep` (tarball in `vendor/`) has its own `postinstall` script.
+- Each script writes a marker file into `src/` when it runs: `src/root-postinstall-marker.ts` and `src/dep-postinstall-marker.ts`. The markers are not committed.
 
-## Used by
+## How to read the result
 
-TDL-133 (vitest-only case), TDL-341 (ts-condition-probe, ts-path-coverage), TDL-347 (jscpd-ts), TDL-348 (stryker-ts on Vitest 1.x).
+| Install scripts | Markers in `src/` | Files in the vitest-coverage `coverage-summary.json` |
+| --- | --- | --- |
+| Run (old behaviour) | 2 | 6 (the 4 source files and the 2 markers) |
+| Off (TDL-439 fix) | none | 4 |
 
-## Run the tests locally
+Coverage must still report (7 tests pass), and `tsc`, `ts-eslint-*`, `dependency-cruiser-ts` and `pnpm-audit` must still complete.
 
-```sh
-npm ci            # installs from package-lock.json
-npm test          # 7 passed, about 1 second
-```
-Type check: `npx tsc -p tsconfig.json` (no output, exit 0).
+## Checked locally (30 Dec 2026, Node 22)
 
-## Checks done when it was built
-
-- Measured locally (22 Dec 2026, Node 22): `npm ci` then `npm test`: 7 passed in about 1 s. `tsc` exit 0.
-- Measured locally: Stryker 8.7.1 (the image's Vitest 1 set, copied with `cp -a --no-preserve=mode,ownership`) on this fixture: exit 0, 55 mutants on `src/cart.ts`, `src/price.ts`, `src/text.ts`, 41 s.
-- Measured locally: jscpd 5.4.1 with the dev jscpd-ts options: 6 sources, 92 lines, 0 clones.
-- Read with the dev code: language detection gives TypeScript only (8 files).
+- Install with scripts: both markers appear, coverage lists 6 files.
+- Install with scripts off (`--ignore-scripts`): no markers, coverage lists 4 files, 7 tests pass, `tsc` exit 0.
