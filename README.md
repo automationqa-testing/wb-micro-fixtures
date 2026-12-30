@@ -18,3 +18,5 @@ dotnet test MicroShop.sln
 
 Expected: 7 tests pass (6 test methods, one with 2 cases) in a few seconds.
 **Not built here:** this fixture was written on a machine without .NET. The C# files were parse-checked with semgrep 1.95.0 only; `dotnet build` and `dotnet test` were not run. Run them once before you push.
+
+TDL-145 retest: no code change.
